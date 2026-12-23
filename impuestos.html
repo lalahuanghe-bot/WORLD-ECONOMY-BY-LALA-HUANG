@@ -1,0 +1,189 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Impuestos sobre el trabajo por país</title><meta name="description" content="IRPF, cotizaciones, IVA y cuña fiscal de la OCDE por país."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#14212B; --muted:#566774; --line:#D3DAE0;
+  --accent:#0B6E6E; --accent-ink:#FFFFFF; --sea:#E3EAF0;
+  --s0:#DCEFEA; --s1:#A9D8CC; --s2:#6DB9A9; --s3:#2F8F85; --s4:#0B5B5E;
+  --nomw:#C9BEDD; --nd:#D5DADF; --sel:#E0562B;
+  --good:#1F7A4D; --mid:#8A5F00; --bad:#B3402B;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E161D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A4B1; --line:#28363F;
+  --accent:#4FC3B5; --accent-ink:#06201D; --sea:#101A22;
+  --s0:#1B3A3C; --s1:#1F5A58; --s2:#2A8076; --s3:#46A99A; --s4:#86D6C6;
+  --nomw:#4A4264; --nd:#222E36; --sel:#FF8A5C;
+  --good:#5CD08F; --mid:#E0B24A; --bad:#FF8E78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A4B1; --line:#28363F;
+  --accent:#4FC3B5; --accent-ink:#06201D; --sea:#101A22;
+  --s0:#1B3A3C; --s1:#1F5A58; --s2:#2A8076; --s3:#46A99A; --s4:#86D6C6;
+  --nomw:#4A4264; --nd:#222E36; --sel:#FF8A5C;
+  --good:#5CD08F; --mid:#E0B24A; --bad:#FF8E78; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.site{border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));background:var(--surface)}
+header.site .hbar{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 0}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav.main a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.main a:hover{background:var(--bg);color:var(--ink)}
+nav.main a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+main{padding-block:26px 40px;display:block}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--muted)}
+.lede{color:var(--muted);max-width:68ch;font-size:16px;margin-top:10px}
+.phead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+.meta{color:var(--muted);margin-top:8px;font-size:14px}
+.badge{font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.a{color:var(--good);border-color:var(--good)} .badge.b{color:var(--mid);border-color:var(--mid)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .15s}
+.tile:hover{border-color:var(--accent)}
+.tile h3{color:var(--accent);margin-bottom:4px}
+.tile p{color:var(--muted);font-size:13.5px;margin:0}
+.tile .big{font-family:var(--f-display);font-size:1.7rem;font-weight:700;color:var(--ink);margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:var(--f-display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.kpi .s{font-size:13px;color:var(--muted)}
+section.s{margin-top:34px}
+dl.facts{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:0}
+dl.facts dt,dl.facts dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+dl.facts dt{color:var(--muted);font-size:13.5px;padding-right:22px}
+dl.facts dd{text-align:right;overflow-wrap:anywhere}
+@media (max-width:520px){dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dt{border-bottom:0;padding-bottom:0}dl.facts dd{text-align:left;border-top:0;padding-top:2px}}
+.bar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line);margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.callout{padding:13px 16px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin:14px 0}
+.callout.warn{border-left-color:var(--mid)}
+ul.clean{margin:8px 0;padding-left:20px}ul.clean li{margin:5px 0}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{font-size:12.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:var(--surface);position:sticky;top:0}
+td.r,th.r{text-align:right}
+td a{font-weight:500}
+table.sortable thead th[data-sort]{cursor:pointer}
+table.sortable thead th[data-dir="asc"]::after{content:" ▲";font-size:10px}
+table.sortable thead th[data-dir="desc"]::after{content:" ▼";font-size:10px}
+.rows .row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 110px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows .row a{text-decoration:none;font-weight:500}
+.rows .tr{height:12px;background:var(--bg);border-radius:3px;overflow:hidden}
+.rows .tr span{display:block;height:100%;background:var(--accent);border-radius:3px}
+.rows .val{text-align:right;font-size:13px}
+@media (max-width:560px){.rows .row{grid-template-columns:minmax(0,1fr) 90px}.rows .tr{grid-column:1/-1;order:3}}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:14px 0}
+.field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.field label{font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:500;padding:10px 15px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;padding:9px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills a{font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.pills a:hover{border-color:var(--accent);color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.ccard{display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.ccard:hover{border-color:var(--accent)}
+.ccard b{font-weight:500}.ccard span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin:10px 0 0;color:var(--muted)}
+.mapcard{position:relative;overflow:hidden;background:var(--sea);border:1px solid var(--line);border-radius:12px}
+#map{display:block;width:100%;height:auto;aspect-ratio:960/500;cursor:grab;touch-action:pan-y}
+.country{stroke:var(--surface);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}
+.country[data-b="0"]{fill:var(--s0)}.country[data-b="1"]{fill:var(--s1)}.country[data-b="2"]{fill:var(--s2)}
+.country[data-b="3"]{fill:var(--s3)}.country[data-b="4"]{fill:var(--s4)}
+.country[data-b="n"]{fill:var(--nomw)}.country[data-b="x"]{fill:var(--nd);cursor:help}
+.country:hover{stroke:var(--ink);stroke-width:1.2}
+.dot{stroke:var(--surface);stroke-width:1;cursor:pointer;vector-effect:non-scaling-stroke}
+.dot[data-b="0"]{fill:var(--s0)}.dot[data-b="1"]{fill:var(--s1)}.dot[data-b="2"]{fill:var(--s2)}
+.dot[data-b="3"]{fill:var(--s3)}.dot[data-b="4"]{fill:var(--s4)}.dot[data-b="n"]{fill:var(--nomw)}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 14px;background:var(--surface);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);align-items:center}
+.legend .t{color:var(--ink);font-weight:500;margin-right:4px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;transform:translate(10px,10px)}
+.hint{padding:0 14px 10px;background:var(--surface);font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20}
+footer.site{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:30px max(16px,env(safe-area-inset-left,0px)) 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13.5px}
+footer.site .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px}
+footer.site h4{margin:0 0 8px;color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+footer.site a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}
+footer.site a:hover{color:var(--accent)}
+footer.site .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px}
+.user{margin-left:auto;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}.user a{color:var(--accent)}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="site"><div class="hbar"><a class="brand" href="atlas.html">Atlas del salario mínimo</a><nav class="main" aria-label="Principal"><a href="atlas.html">Inicio</a><a href="paises.html">Países</a><a href="salarios.html">Salarios</a><a href="horas.html">Horas</a><a href="impuestos.html" aria-current="page">Impuestos</a><a href="coste-de-vida.html">Coste de vida</a><a href="comparar.html">Comparar</a><a href="calculadora.html">Calculadora</a><a href="glosario.html">Glosario</a></nav></div></header>
+<main class="wrap"><nav class="crumbs"><a href="atlas.html">Inicio</a> › Impuestos</nav>
+<h1>¿Cuánto de tu sueldo se va en impuestos?</h1>
+<p class="lede">Un salario bruto se reduce por tres vías: el impuesto sobre la renta (IRPF), las cotizaciones sociales y, al gastar, el IVA. Aquí se muestran los tipos principales de cada país.</p>
+<div class="callout warn">El tipo máximo del IRPF casi nunca lo paga quien cobra el salario mínimo. Mira la cuña fiscal de la OCDE para comparar la carga real de un sueldo medio.</div>
+<section class="s"><h2>La cuña fiscal de la OCDE (2025)</h2>
+<p>La cuña fiscal mide qué parte del coste laboral total (sueldo más cotizaciones del empleador) se queda el Estado en impuestos y cotizaciones, para un soltero sin hijos con el salario medio del país. Es la mejor forma de comparar la carga fiscal entre países.</p>
+<div class="grid">
+<div class="card"><h3>Media OCDE</h3><p class="num" style="font-size:1.7rem;margin:0">35,1 %</p><p style="color:var(--muted);margin:0">Subió 0,15 puntos en 2025</p></div>
+<div class="card"><h3>Bélgica</h3><p class="num" style="font-size:1.7rem;margin:0">52,5 %</p><p style="color:var(--muted);margin:0">La más alta de la OCDE</p></div>
+<div class="card"><h3>Alemania</h3><p class="num" style="font-size:1.7rem;margin:0">49,3 %</p><p style="color:var(--muted);margin:0">Segunda más alta citada por la OCDE</p></div>
+<div class="card"><h3>Chile</h3><p class="num" style="font-size:1.7rem;margin:0">7,5 %</p><p style="color:var(--muted);margin:0">Una de las más bajas</p></div>
+<div class="card"><h3>Colombia</h3><p class="num" style="font-size:1.7rem;margin:0">0 %</p><p style="color:var(--muted);margin:0">Sus cotizaciones no se cuentan como impuestos</p></div></div>
+<p style="margin-top:12px;color:var(--muted);font-size:13.5px">Fuente: <a href="https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en.html" target="_blank" rel="noopener">OCDE, Taxing Wages 2026</a>. Solo incluyo los países cuya cifra he podido leer directamente en el informe; para el resto hay que consultar las notas de país de la OCDE.</p></section>
+<section class="s"><h2>Los tres impuestos principales</h2><div class="grid">
+<div class="card"><h3>IRPF</h3><p style="color:var(--muted);margin:0">Impuesto progresivo: cuanto más se gana, mayor es el tipo. Se muestra el tipo máximo estatal; en muchos países se suman impuestos regionales o locales.</p></div>
+<div class="card"><h3>Cotizaciones sociales</h3><p style="color:var(--muted);margin:0">Financian pensiones, sanidad y paro. Aquí aparece la parte a cargo del trabajador; el empleador paga otra aparte.</p></div>
+<div class="card"><h3>IVA</h3><p style="color:var(--muted);margin:0">Impuesto sobre el consumo, incluido en los precios. Estados Unidos no tiene IVA, pero sí impuestos de ventas estatales.</p></div></div></section>
+<section class="s"><h2>Tipos por país</h2><p style="color:var(--muted);font-size:13.5px">Los tipos son orientativos y pueden variar por tramos, región y situación familiar. Pulsa un país para ver su ficha.</p>
+<div class="tablewrap"><table class="sortable"><thead><tr><th data-sort="text">País</th><th>IRPF, tipo máximo</th><th>Cotizaciones del trabajador</th><th>IVA general</th><th class="r" data-sort="num">Cuña OCDE</th></tr></thead><tbody><tr><td data-v="Albania"><a href="pais-albania.html">Albania</a></td><td>0 %, 13 % y 23 %</td><td>≈ 11,2 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Alemania"><a href="pais-alemania.html">Alemania</a></td><td>hasta 45 % (más recargo de solidaridad)</td><td>≈ 20 % a cargo del trabajador</td><td>19 %</td><td class="r num" data-v="49.3">49,3 %</td></tr><tr><td data-v="Arabia Saudí"><a href="pais-arabia-saudi.html">Arabia Saudí</a></td><td>0 % (sin IRPF)</td><td>9,75 % (solo saudíes)</td><td>15 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Argelia"><a href="pais-argelia.html">Argelia</a></td><td>hasta 35 %</td><td>9 %</td><td>19 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Argentina"><a href="pais-argentina.html">Argentina</a></td><td>hasta 35 %</td><td>17 %</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Australia"><a href="pais-australia.html">Australia</a></td><td>hasta 45 % (más 2 % Medicare)</td><td>0 % (superannuation la paga el empleador)</td><td>10 % (GST)</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Austria"><a href="pais-austria.html">Austria</a></td><td>hasta 50 % (55 % sobre 1 M€)</td><td>≈ 18 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Bangladés"><a href="pais-banglades.html">Bangladés</a></td><td>hasta 30 %</td><td>—</td><td>15 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Bélgica"><a href="pais-belgica.html">Bélgica</a></td><td>hasta 50 % (más impuestos locales)</td><td>13,07 %</td><td>21 %</td><td class="r num" data-v="52.5">52,5 %</td></tr><tr><td data-v="Brasil"><a href="pais-brasil.html">Brasil</a></td><td>27,5 %</td><td>7,5–14 % (INSS)</td><td>IVA complejo (ICMS, ISS, PIS/COFINS)</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Bulgaria"><a href="pais-bulgaria.html">Bulgaria</a></td><td>10 % (tipo único)</td><td>≈ 13,8 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Canadá"><a href="pais-canada.html">Canadá</a></td><td>hasta 33 % federal (más provincial)</td><td>≈ 7,5 % (CPP + EI)</td><td>5 % GST + impuesto provincial</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Catar"><a href="pais-catar.html">Catar</a></td><td>0 %</td><td>—</td><td>Sin IVA</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Chequia"><a href="pais-chequia.html">Chequia</a></td><td>15 % y 23 %</td><td>11 %</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Chile"><a href="pais-chile.html">Chile</a></td><td>hasta 40 %</td><td>≈ 20 %</td><td>19 %</td><td class="r num" data-v="7.5">7,5 %</td></tr><tr><td data-v="China"><a href="pais-china.html">China</a></td><td>hasta 45 %</td><td>≈ 10,5 %</td><td>13 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Chipre"><a href="pais-chipre.html">Chipre</a></td><td>hasta 35 %</td><td>≈ 8,8 %</td><td>19 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Colombia"><a href="pais-colombia.html">Colombia</a></td><td>hasta 39 %</td><td>8 %</td><td>19 %</td><td class="r num" data-v="0">0,0 %</td></tr><tr><td data-v="Corea del Sur"><a href="pais-corea-del-sur.html">Corea del Sur</a></td><td>hasta 45 % (más 10 % local)</td><td>≈ 9 %</td><td>10 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Costa Rica"><a href="pais-costa-rica.html">Costa Rica</a></td><td>hasta 25 %</td><td>≈ 10,5 %</td><td>13 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Croacia"><a href="pais-croacia.html">Croacia</a></td><td>hasta ≈ 33 % (más recargo local)</td><td>20 % (pensiones)</td><td>25 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Dinamarca"><a href="pais-dinamarca.html">Dinamarca</a></td><td>hasta ≈ 56 %</td><td>8 % (AM-bidrag)</td><td>25 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Ecuador"><a href="pais-ecuador.html">Ecuador</a></td><td>hasta 37 %</td><td>9,45 %</td><td>15 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Egipto"><a href="pais-egipto.html">Egipto</a></td><td>hasta 27,5 %</td><td>11 %</td><td>14 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Emiratos Árabes Unidos"><a href="pais-emiratos-arabes-unidos.html">Emiratos Árabes Unidos</a></td><td>0 %</td><td>—</td><td>5 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Eslovaquia"><a href="pais-eslovaquia.html">Eslovaquia</a></td><td>19–25 %</td><td>13,4 %</td><td>23 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Eslovenia"><a href="pais-eslovenia.html">Eslovenia</a></td><td>hasta 50 %</td><td>22,1 %</td><td>22 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="España"><a href="pais-espana.html">España</a></td><td>hasta ≈ 47 % (según comunidad autónoma)</td><td>≈ 6,5 % a cargo del trabajador</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Estados Unidos"><a href="pais-estados-unidos.html">Estados Unidos</a></td><td>hasta 37 % federal (más estatal)</td><td>7,65 % (FICA)</td><td>Sin IVA: impuesto de ventas estatal (0–10 %)</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Estonia"><a href="pais-estonia.html">Estonia</a></td><td>22–24 % (tipo único)</td><td>≈ 3,6 %</td><td>24 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Filipinas"><a href="pais-filipinas.html">Filipinas</a></td><td>hasta 35 %</td><td>≈ 9 %</td><td>12 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Finlandia"><a href="pais-finlandia.html">Finlandia</a></td><td>≈ 50–57 % máx.</td><td>≈ 10 %</td><td>25,5 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Francia"><a href="pais-francia.html">Francia</a></td><td>hasta 45 % (más CSG/CRDS)</td><td>≈ 22 % a cargo del trabajador</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Grecia"><a href="pais-grecia.html">Grecia</a></td><td>hasta 44 %</td><td>≈ 13,9 %</td><td>24 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Hungría"><a href="pais-hungria.html">Hungría</a></td><td>15 % (tipo único)</td><td>18,5 %</td><td>27 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="India"><a href="pais-india.html">India</a></td><td>hasta 30 % (régimen nuevo)</td><td>12 % (fondo de previsión)</td><td>GST 5–28 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Indonesia"><a href="pais-indonesia.html">Indonesia</a></td><td>hasta 35 %</td><td>≈ 3 %</td><td>12 % (11 % efectivo)</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Irlanda"><a href="pais-irlanda.html">Irlanda</a></td><td>40 % (más USC y PRSI)</td><td>PRSI ≈ 4 %</td><td>23 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Islandia"><a href="pais-islandia.html">Islandia</a></td><td>≈ 46 %</td><td>≈ 4 % (pensión)</td><td>24 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Israel"><a href="pais-israel.html">Israel</a></td><td>hasta 50 %</td><td>≈ 12 %</td><td>18 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Italia"><a href="pais-italia.html">Italia</a></td><td>hasta 43 %</td><td>≈ 9,2 %</td><td>22 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Japón"><a href="pais-japon.html">Japón</a></td><td>hasta 45 % (más 10 % residente)</td><td>≈ 15 %</td><td>10 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Kazajistán"><a href="pais-kazajistan.html">Kazajistán</a></td><td>10 % (tipo único)</td><td>≈ 10 %</td><td>12 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Kenia"><a href="pais-kenia.html">Kenia</a></td><td>hasta 35 %</td><td>≈ 6 %</td><td>16 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Letonia"><a href="pais-letonia.html">Letonia</a></td><td>20–33 %</td><td>10,5 %</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Lituania"><a href="pais-lituania.html">Lituania</a></td><td>20–32 %</td><td>≈ 19,5 %</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Luxemburgo"><a href="pais-luxemburgo.html">Luxemburgo</a></td><td>hasta ≈ 42 % (más recargo de solidaridad)</td><td>≈ 12,5 % a cargo del trabajador</td><td>17 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Macedonia del Norte"><a href="pais-macedonia-del-norte.html">Macedonia del Norte</a></td><td>10 %</td><td>—</td><td>18 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Malasia"><a href="pais-malasia.html">Malasia</a></td><td>hasta 30 %</td><td>11 % (EPF)</td><td>6–8 % (SST)</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Malta"><a href="pais-malta.html">Malta</a></td><td>hasta 35 %</td><td>10 %</td><td>18 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Marruecos"><a href="pais-marruecos.html">Marruecos</a></td><td>hasta 38 %</td><td>≈ 6,7 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="México"><a href="pais-mexico.html">México</a></td><td>hasta 35 %</td><td>—</td><td>16 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Moldavia"><a href="pais-moldavia.html">Moldavia</a></td><td>12 %</td><td>≈ 9 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Montenegro"><a href="pais-montenegro.html">Montenegro</a></td><td>9–15 %</td><td>—</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Nigeria"><a href="pais-nigeria.html">Nigeria</a></td><td>hasta 24 %</td><td>8 %</td><td>7,5 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Noruega"><a href="pais-noruega.html">Noruega</a></td><td>≈ 47 % máx.</td><td>7,9 %</td><td>25 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Nueva Zelanda"><a href="pais-nueva-zelanda.html">Nueva Zelanda</a></td><td>hasta 39 %</td><td>≈ 1,7 % (ACC)</td><td>15 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Países Bajos"><a href="pais-paises-bajos.html">Países Bajos</a></td><td>hasta 49,5 %</td><td>incluidas en el tramo del IRPF</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Pakistán"><a href="pais-pakistan.html">Pakistán</a></td><td>hasta 35 %</td><td>—</td><td>18 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Perú"><a href="pais-peru.html">Perú</a></td><td>8–30 %</td><td>≈ 13 %</td><td>18 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Polonia"><a href="pais-polonia.html">Polonia</a></td><td>12 % y 32 %</td><td>≈ 13,7 %</td><td>23 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Portugal"><a href="pais-portugal.html">Portugal</a></td><td>hasta 48 %</td><td>11 %</td><td>23 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Reino Unido"><a href="pais-reino-unido.html">Reino Unido</a></td><td>hasta 45 % (Escocia hasta 48 %)</td><td>8 % (seguridad social NI)</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Rumanía"><a href="pais-rumania.html">Rumanía</a></td><td>10 % (tipo único)</td><td>35 % (pensión 25 % + salud 10 %)</td><td>21 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Rusia"><a href="pais-rusia.html">Rusia</a></td><td>13–22 % (tramos desde 2025)</td><td>a cargo del empleador</td><td>22 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Serbia"><a href="pais-serbia.html">Serbia</a></td><td>10 %</td><td>≈ 19,9 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Singapur"><a href="pais-singapur.html">Singapur</a></td><td>hasta 24 %</td><td>20 % (CPF, ciudadanos y residentes)</td><td>9 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Sudáfrica"><a href="pais-sudafrica.html">Sudáfrica</a></td><td>hasta 45 %</td><td>1 % (desempleo)</td><td>15 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Suecia"><a href="pais-suecia.html">Suecia</a></td><td>≈ 52 % máx. (municipal + estatal)</td><td>≈ 7 %</td><td>25 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Suiza"><a href="pais-suiza.html">Suiza</a></td><td>federal máx. 11,5 % + cantonal y municipal (total ≈ 20–40 %)</td><td>≈ 6–7 % (AVS/AI/APG) + otros</td><td>8,1 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Tailandia"><a href="pais-tailandia.html">Tailandia</a></td><td>hasta 35 %</td><td>5 % (máx. 750 THB)</td><td>7 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Túnez"><a href="pais-tunez.html">Túnez</a></td><td>hasta 35 %</td><td>≈ 9 %</td><td>19 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Turquía"><a href="pais-turquia.html">Turquía</a></td><td>15–40 %</td><td>≈ 15 %</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Ucrania"><a href="pais-ucrania.html">Ucrania</a></td><td>18 % + 5 % militar</td><td>—</td><td>20 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Uruguay"><a href="pais-uruguay.html">Uruguay</a></td><td>hasta 36 %</td><td>≈ 18,5 %</td><td>22 %</td><td class="r num" data-v="">—</td></tr><tr><td data-v="Vietnam"><a href="pais-vietnam.html">Vietnam</a></td><td>hasta 35 %</td><td>10,5 %</td><td>8 % (reducido; normal 10 %)</td><td class="r num" data-v="">—</td></tr></tbody></table></div></section>
+<section class="s"><div class="pills"><a href="glosario.html">Glosario de impuestos</a><a href="coste-de-vida.html">Coste de vida</a><a href="metodologia.html">Metodología</a></div></section></main>
+<footer class="site"><div class="in">
+<div><h4>Continentes</h4><a href="europa.html">Europa</a><a href="asia.html">Asia</a><a href="africa.html">África</a><a href="america-del-norte.html">América del Norte</a><a href="america-latina.html">América Latina</a><a href="oceania.html">Oceanía</a></div>
+<div><h4>Temas</h4><a href="salarios.html">Salarios mínimos</a><a href="horas.html">Horas de trabajo</a><a href="impuestos.html">Impuestos</a><a href="coste-de-vida.html">Coste de vida</a><a href="sin-salario-minimo.html">Países sin salario mínimo</a></div>
+<div><h4>Herramientas</h4><a href="comparar.html">Comparar países</a><a href="calculadora.html">Calculadora</a><a href="paises.html">Todos los países</a><a href="glosario.html">Glosario</a></div>
+<div><h4>Proyecto</h4><a href="metodologia.html">Metodología</a><a href="fuentes.html">Fuentes</a><a href="preguntas.html">Preguntas frecuentes</a><a href="sobre-el-proyecto.html">Sobre el proyecto</a></div>
+<p class="fine">Datos de 2026. Última revisión: 22 de diciembre de 2026. Las cifras con etiqueta B proceden de fuentes secundarias o son estimaciones; consulta la <a style="display:inline;color:var(--accent)" href="metodologia.html">metodología</a> antes de usarlas en un trabajo.</p>
+</div></footer>
+<script>
+document.querySelectorAll('table.sortable').forEach(function(t){
+  var ths=t.tHead.rows[0].cells;
+  Array.prototype.forEach.call(ths,function(th,i){
+    if(!th.dataset.sort) return;
+    th.tabIndex=0; th.setAttribute('role','button');
+    function go(){
+      var dir=th.dataset.dir==='asc'?'desc':'asc';
+      Array.prototype.forEach.call(ths,function(x){x.dataset.dir='';}); th.dataset.dir=dir;
+      var rows=Array.prototype.slice.call(t.tBodies[0].rows), num=th.dataset.sort==='num';
+      rows.sort(function(a,b){
+        var va=a.cells[i].dataset.v!==undefined?a.cells[i].dataset.v:a.cells[i].textContent.trim();
+        var vb=b.cells[i].dataset.v!==undefined?b.cells[i].dataset.v:b.cells[i].textContent.trim();
+        if(num){var na=parseFloat(va),nb=parseFloat(vb);
+          if(isNaN(na)&&isNaN(nb))return 0; if(isNaN(na))return 1; if(isNaN(nb))return -1;
+          return dir==='asc'?na-nb:nb-na;}
+        return dir==='asc'?va.localeCompare(vb,'es'):vb.localeCompare(va,'es');});
+      rows.forEach(function(r){t.tBodies[0].appendChild(r);});
+    }
+    th.addEventListener('click',go);
+    th.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+});
+</script><script>(function(){try{var n=localStorage.getItem('atlas_nombre');if(!n)return;var b=document.querySelector('header.site .hbar');if(!b)return;var s=document.createElement('span');s.className='user';var t=document.createElement('span');t.textContent='Hola, '+n;var a=document.createElement('a');a.href='index.html';a.textContent='Salir';a.addEventListener('click',function(){try{localStorage.removeItem('atlas_nombre');}catch(e){}});s.appendChild(t);s.appendChild(a);b.appendChild(s);}catch(e){}})();</script></body></html>
