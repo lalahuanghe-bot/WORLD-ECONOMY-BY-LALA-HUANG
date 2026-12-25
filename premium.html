@@ -1,0 +1,253 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Atlas Premium</title><meta name="description" content="Planes de ejemplo y herramientas ampliadas: comparador de 10 países, informes descargables y ranking completo."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"><style>
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#14212B; --muted:#566774; --line:#D3DAE0;
+  --accent:#0B6E6E; --accent-ink:#FFFFFF; --sea:#E3EAF0;
+  --s0:#DCEFEA; --s1:#A9D8CC; --s2:#6DB9A9; --s3:#2F8F85; --s4:#0B5B5E;
+  --nomw:#C9BEDD; --nd:#D5DADF; --sel:#E0562B;
+  --good:#1F7A4D; --mid:#8A5F00; --bad:#B3402B;
+  --f-display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E161D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A4B1; --line:#28363F;
+  --accent:#4FC3B5; --accent-ink:#06201D; --sea:#101A22;
+  --s0:#1B3A3C; --s1:#1F5A58; --s2:#2A8076; --s3:#46A99A; --s4:#86D6C6;
+  --nomw:#4A4264; --nd:#222E36; --sel:#FF8A5C;
+  --good:#5CD08F; --mid:#E0B24A; --bad:#FF8E78; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E161D; --surface:#16212A; --ink:#E6EDF2; --muted:#93A4B1; --line:#28363F;
+  --accent:#4FC3B5; --accent-ink:#06201D; --sea:#101A22;
+  --s0:#1B3A3C; --s1:#1F5A58; --s2:#2A8076; --s3:#46A99A; --s4:#86D6C6;
+  --nomw:#4A4264; --nd:#222E36; --sel:#FF8A5C;
+  --good:#5CD08F; --mid:#E0B24A; --bad:#FF8E78; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.site{border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px));background:var(--surface)}
+header.site .hbar{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 0}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav.main{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav.main a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px}
+nav.main a:hover{background:var(--bg);color:var(--ink)}
+nav.main a[aria-current="page"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+main{padding-block:26px 40px;display:block}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--muted)}
+.lede{color:var(--muted);max-width:68ch;font-size:16px;margin-top:10px}
+.phead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+.meta{color:var(--muted);margin-top:8px;font-size:14px}
+.badge{font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.badge.a{color:var(--good);border-color:var(--good)} .badge.b{color:var(--mid);border-color:var(--mid)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;transition:border-color .15s}
+.tile:hover{border-color:var(--accent)}
+.tile h3{color:var(--accent);margin-bottom:4px}
+.tile p{color:var(--muted);font-size:13.5px;margin:0}
+.tile .big{font-family:var(--f-display);font-size:1.7rem;font-weight:700;color:var(--ink);margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.kpi .l{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-family:var(--f-display);font-size:1.9rem;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.kpi .s{font-size:13px;color:var(--muted)}
+section.s{margin-top:34px}
+dl.facts{margin:10px 0 0;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:0}
+dl.facts dt,dl.facts dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+dl.facts dt{color:var(--muted);font-size:13.5px;padding-right:22px}
+dl.facts dd{text-align:right;overflow-wrap:anywhere}
+@media (max-width:520px){dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dt{border-bottom:0;padding-bottom:0}dl.facts dd{text-align:left;border-top:0;padding-top:2px}}
+.bar{height:10px;border-radius:99px;background:var(--bg);overflow:hidden;border:1px solid var(--line);margin:6px 0}
+.bar>span{display:block;height:100%;background:var(--accent)}
+.callout{padding:13px 16px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;margin:14px 0}
+.callout.warn{border-left-color:var(--mid)}
+ul.clean{margin:8px 0;padding-left:20px}ul.clean li{margin:5px 0}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+thead th{font-size:12.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;background:var(--surface);position:sticky;top:0}
+td.r,th.r{text-align:right}
+td a{font-weight:500}
+table.sortable thead th[data-sort]{cursor:pointer}
+table.sortable thead th[data-dir="asc"]::after{content:" ▲";font-size:10px}
+table.sortable thead th[data-dir="desc"]::after{content:" ▼";font-size:10px}
+.rows .row{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr) 110px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows .row a{text-decoration:none;font-weight:500}
+.rows .tr{height:12px;background:var(--bg);border-radius:3px;overflow:hidden}
+.rows .tr span{display:block;height:100%;background:var(--accent);border-radius:3px}
+.rows .val{text-align:right;font-size:13px}
+@media (max-width:560px){.rows .row{grid-template-columns:minmax(0,1fr) 90px}.rows .tr{grid-column:1/-1;order:3}}
+.controls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:14px 0}
+.field{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.field label{font-size:13px;color:var(--muted)}
+input,select{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
+.btn{display:inline-block;font:inherit;font-size:14px;font-weight:500;padding:10px 15px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;padding:9px 14px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills a{font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.pills a:hover{border-color:var(--accent);color:var(--accent)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.ccard{display:flex;justify-content:space-between;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.ccard:hover{border-color:var(--accent)}
+.ccard b{font-weight:500}.ccard span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin:10px 0 0;color:var(--muted)}
+.mapcard{position:relative;overflow:hidden;background:var(--sea);border:1px solid var(--line);border-radius:12px}
+#map{display:block;width:100%;height:auto;aspect-ratio:960/500;cursor:grab;touch-action:pan-y}
+.country{stroke:var(--surface);stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}
+.country[data-b="0"]{fill:var(--s0)}.country[data-b="1"]{fill:var(--s1)}.country[data-b="2"]{fill:var(--s2)}
+.country[data-b="3"]{fill:var(--s3)}.country[data-b="4"]{fill:var(--s4)}
+.country[data-b="n"]{fill:var(--nomw)}.country[data-b="x"]{fill:var(--nd);cursor:help}
+.country:hover{stroke:var(--ink);stroke-width:1.2}
+.dot{stroke:var(--surface);stroke-width:1;cursor:pointer;vector-effect:non-scaling-stroke}
+.dot[data-b="0"]{fill:var(--s0)}.dot[data-b="1"]{fill:var(--s1)}.dot[data-b="2"]{fill:var(--s2)}
+.dot[data-b="3"]{fill:var(--s3)}.dot[data-b="4"]{fill:var(--s4)}.dot[data-b="n"]{fill:var(--nomw)}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 14px;background:var(--surface);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);align-items:center}
+.legend .t{color:var(--ink);font-weight:500;margin-right:4px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid var(--line)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5;transform:translate(10px,10px)}
+.hint{padding:0 14px 10px;background:var(--surface);font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20}
+footer.site{margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:30px max(16px,env(safe-area-inset-left,0px)) 40px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13.5px}
+footer.site .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:22px}
+footer.site h4{margin:0 0 8px;color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+footer.site a{display:block;color:var(--muted);text-decoration:none;padding:2px 0}
+footer.site a:hover{color:var(--accent)}
+footer.site .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px}
+.user{margin-left:auto;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}.user a{color:var(--accent)}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="site"><div class="hbar"><a class="brand" href="atlas.html">Atlas del salario mínimo</a><nav class="main" aria-label="Principal"><a href="atlas.html">Inicio</a><a href="paises.html">Países</a><a href="salarios.html">Salarios</a><a href="horas.html">Horas</a><a href="impuestos.html">Impuestos</a><a href="coste-de-vida.html">Coste de vida</a><a href="comparar.html">Comparar</a><a href="calculadora.html">Calculadora</a><a href="glosario.html">Glosario</a><a href="premium.html" aria-current="page">Premium</a></nav></div></header>
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:10px;min-width:0}
+.plan.feat{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.plan h3{margin:0}.plan .price{font-size:28px;font-weight:700}.plan .price small{font-size:13px;font-weight:400;color:var(--muted)}
+.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:5px}
+.demo-note{border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.lock{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--muted);text-align:center}
+.pstate{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pstate.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0}
+.picks label{font-size:13.5px;display:flex;gap:6px;align-items:center}
+.prem select,.prem input[type=text]{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);max-width:100%}
+.rep{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card);overflow:auto}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btnrow .btn{width:auto}
+.rk2 .row{display:grid;grid-template-columns:minmax(120px,200px) 1fr 90px;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.rk2 .tr{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.rk2 .tr span{display:block;height:100%;background:var(--accent)}
+.navprem{font-weight:600}
+</style><main class="wrap prem"><nav class="crumbs"><a href="atlas.html">Inicio</a> › Premium</nav>
+<h1>Atlas Premium</h1>
+<p class="lede">El atlas es gratis para consultar. Premium añade herramientas para quien necesita comparar más países y llevarse los datos.</p>
+<div class="demo-note"><b>Es una simulación escolar.</b> No se cobra nada, no se pide tarjeta ni ningún dato de pago y no hay cuentas. El botón activa Premium solo en tu navegador, para enseñar cómo funcionaría el modelo de negocio del proyecto.</div>
+<section class="s"><h2>Planes</h2><div class="plans">
+<div class="plan "><h3>Gratis</h3><div class="price">0 € <small>para siempre</small></div><ul><li>Mapa interactivo de 76 países</li><li>Ficha de cada país</li><li>Comparador de hasta 4 países</li><li>Calculadora de horas</li><li>Glosario, metodología y fuentes</li></ul><a class="btn ghost" href="atlas.html">Ir al mapa</a></div>
+<div class="plan feat"><h3>Premium</h3><div class="price">4,99 € <small>al mes (ejemplo)</small></div><ul><li>Todo lo del plan Gratis</li><li>Comparador de hasta 10 países</li><li>Descarga de la comparación en CSV</li><li>Informe descargable por país</li><li>Ranking completo con 6 criterios</li><li>Sin límite de consultas</li></ul><button class="btn" id="toggle" type="button">Probar Premium (simulación)</button></div>
+<div class="plan "><h3>Equipos</h3><div class="price">19 € <small>al mes (ejemplo)</small></div><ul><li>Todo lo de Premium</li><li>Cuentas para varias personas</li><li>Datos a medida para tu empresa</li><li>Asesoramiento de un analista</li></ul><a class="btn ghost" href="sobre-el-proyecto.html">Más sobre el proyecto</a></div>
+</div><p style="margin-top:12px">Estado actual: <span class="pstate" id="pstate">Plan Gratis</span></p></section>
+<section class="s" id="locked"><div class="lock"><h3 style="margin-top:0">Herramientas Premium bloqueadas</h3><p style="margin:0 0 12px">Comparador de 10 países, informe por país y ranking completo. Activa la simulación para probarlas.</p><button class="btn" id="toggle2" type="button" style="width:auto">Probar Premium (simulación)</button></div></section>
+<div id="tools" hidden>
+<section class="s card"><h2>Comparador de hasta 10 países</h2><p style="color:var(--muted);margin-top:0">Marca los países que quieras. <span id="cmpmsg"></span></p><div class="picks" id="picks"></div><div id="cmpout"></div><div class="btnrow"><button class="btn ghost" id="csv" type="button">Descargar comparación (CSV)</button></div></section>
+<section class="s card"><h2>Informe por país</h2><label for="rsel" style="font-size:14px;color:var(--muted)">País</label><br><select id="rsel"></select><div class="rep" id="rout" style="margin-top:12px"></div><div class="btnrow"><button class="btn ghost" id="rdl" type="button">Descargar informe (.txt)</button></div></section>
+<section class="s card"><h2>Ranking completo</h2><label for="msel" style="font-size:14px;color:var(--muted)">Ordenar por</label><br><select id="msel"></select><div class="rk2" id="rkout" style="margin-top:12px"></div></section>
+</div>
+<section class="s"><h2>Por qué este modelo</h2><p>Muchas webs de datos regalan la consulta y cobran por lo que ahorra trabajo: comparar en bloque, descargar y tener informes hechos. Las cifras base del atlas siguen siendo gratuitas. Las fuentes están en la página de <a href="fuentes.html">fuentes</a> y los límites de los datos en la <a href="metodologia.html">metodología</a>.</p></section></main>
+<footer class="site"><div class="in">
+<div><h4>Continentes</h4><a href="europa.html">Europa</a><a href="asia.html">Asia</a><a href="africa.html">África</a><a href="america-del-norte.html">América del Norte</a><a href="america-latina.html">América Latina</a><a href="oceania.html">Oceanía</a></div>
+<div><h4>Temas</h4><a href="salarios.html">Salarios mínimos</a><a href="horas.html">Horas de trabajo</a><a href="impuestos.html">Impuestos</a><a href="coste-de-vida.html">Coste de vida</a><a href="sin-salario-minimo.html">Países sin salario mínimo</a></div>
+<div><h4>Herramientas</h4><a href="comparar.html">Comparar países</a><a href="calculadora.html">Calculadora</a><a href="paises.html">Todos los países</a><a href="glosario.html">Glosario</a><a href="premium.html">Premium</a></div>
+<div><h4>Proyecto</h4><a href="metodologia.html">Metodología</a><a href="fuentes.html">Fuentes</a><a href="preguntas.html">Preguntas frecuentes</a><a href="sobre-el-proyecto.html">Sobre el proyecto</a></div>
+<p class="fine">Datos de 2026. Última revisión: 22 de diciembre de 2026. Las cifras con etiqueta B proceden de fuentes secundarias o son estimaciones; consulta la <a style="display:inline;color:var(--accent)" href="metodologia.html">metodología</a> antes de usarlas en un trabajo.</p>
+</div></footer>
+<script>
+(function(){
+var KEY='atlas_premium', DATA=[], on=false;
+function get(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+function set(v){try{if(v)localStorage.setItem(KEY,'1');else localStorage.removeItem(KEY);}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function n(v,d){return (v===null||v===undefined||v==='')?'—':Number(v).toLocaleString('es-ES',{maximumFractionDigits:d===undefined?0:d});}
+var PRICE={1:'Muy bajo',2:'Bajo',3:'Medio',4:'Alto',5:'Muy alto'};
+function save(name,text,type){try{var b=new Blob([text],{type:type+';charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){alert('No se pudo descargar en este navegador.');}}
+function render(){
+  on=get();
+  var st=document.getElementById('pstate');st.textContent=on?'Premium activo (simulación)':'Plan Gratis';st.className='pstate'+(on?' on':'');
+  document.getElementById('toggle').textContent=on?'Volver al plan Gratis':'Probar Premium (simulación)';
+  document.getElementById('locked').hidden=on;document.getElementById('tools').hidden=!on;
+}
+function toggle(){set(!get());render();}
+document.getElementById('toggle').addEventListener('click',toggle);
+var t2=document.getElementById('toggle2');if(t2)t2.addEventListener('click',toggle);
+render();
+fetch('data.json').then(function(r){return r.json();}).then(function(d){
+  DATA=Object.keys(d.countries).map(function(k){return d.countries[k];}).sort(function(a,b){return a.name.localeCompare(b.name,'es');});
+  start();
+}).catch(function(){document.getElementById('tools').insertAdjacentHTML('afterbegin','<p>No se pudieron cargar los datos.</p>');});
+function start(){
+  // comparador ampliado
+  var picks=document.getElementById('picks');
+  picks.innerHTML=DATA.map(function(p,i){return '<label><input type="checkbox" value="'+i+'"'+(['ESP','DEU','FRA','CHN','USA','JPN','BRA','IND'].indexOf(p.iso)>=0?' checked':'')+'> '+esc(p.name)+'</label>';}).join('');
+  function chosen(){return Array.prototype.slice.call(picks.querySelectorAll('input:checked')).map(function(c){return DATA[+c.value];});}
+  function cmp(){
+    var ps=chosen(),msg=document.getElementById('cmpmsg');
+    if(ps.length>10){msg.textContent='Has marcado '+ps.length+'. Premium permite hasta 10: desmarca '+(ps.length-10)+'.';document.getElementById('cmpout').innerHTML='';return;}
+    msg.textContent=ps.length+' de 10 países';
+    var rows=[['Salario mínimo bruto (€/mes)',function(p){return n(p.eur);}],['Horas por semana',function(p){return n(p.hours);}],['Salario por hora (€)',function(p){return n(p.hourly_eur,2);}],['Índice de coste de vida (Numbeo)',function(p){return n(p.coli,1);}],['Índice de alquiler (Numbeo)',function(p){return n(p.rentidx,1);}],['Nivel de precios',function(p){return PRICE[p.price]||'—';}],['Alquiler estimado (€/mes)',function(p){return n(p.rent);}],['Cuña fiscal OCDE (%)',function(p){return n(p.wedge,1);}],['IVA',function(p){return esc(p.vat);}]];
+    var h='<div class="tablewrap"><table><thead><tr><th>Dato</th>'+ps.map(function(p){return '<th class="r">'+esc(p.name)+'</th>';}).join('')+'</tr></thead><tbody>';
+    rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td>'+ps.map(function(p){return '<td class="r num">'+r[1](p)+'</td>';}).join('')+'</tr>';});
+    document.getElementById('cmpout').innerHTML=h+'</tbody></table></div>';
+  }
+  picks.addEventListener('change',cmp);cmp();
+  document.getElementById('csv').addEventListener('click',function(){
+    var ps=chosen().slice(0,10);
+    var l=['País;Salario mínimo bruto €/mes;Horas/semana;€/hora;Índice coste de vida;Índice alquiler;Nivel de precios;Alquiler estimado €/mes;Cuña fiscal %'];
+    ps.forEach(function(p){l.push([p.name,p.eur===null?'':p.eur,p.hours,p.hourly_eur===null?'':p.hourly_eur,p.coli,p.rentidx,PRICE[p.price],p.rent,p.wedge===null?'':p.wedge].join(';'));});
+    save('comparacion-atlas-salarial.csv','\ufeff'+l.join('\n'),'text/csv');
+  });
+  // informe por país
+  var sel=document.getElementById('rsel');
+  sel.innerHTML=DATA.map(function(p,i){return '<option value="'+i+'"'+(p.iso==='ESP'?' selected':'')+'>'+esc(p.name)+'</option>';}).join('');
+  function report(p){
+    var L=['INFORME: '+p.name.toUpperCase(),'Atlas del salario mínimo · datos de 2026','',
+    'SALARIO MÍNIMO','  '+p.local,'  Equivalente: '+(p.eur?n(p.eur)+' € al mes':'sin salario mínimo nacional')+(p.hourly_eur?' (≈ '+n(p.hourly_eur,2)+' €/h)':''),'',
+    'JORNADA','  '+p.hours+' horas por semana','  Vacaciones: '+p.leave,'',
+    'IMPUESTOS','  Tipo máximo IRPF: '+p.top,'  Seguridad Social: '+p.ss,'  IVA: '+p.vat,'  Cuña fiscal OCDE: '+(p.wedge===null?'no disponible':n(p.wedge,1)+' %'),'',
+    'COSTE DE VIDA (Numbeo 2025, Nueva York = 100)','  Índice de coste de vida: '+n(p.coli,1),'  Índice de alquiler: '+n(p.rentidx,1),'  Nivel de precios: '+(PRICE[p.price]||'—'),'  Alquiler estimado (1 habitación, centro): ≈ '+n(p.rent)+' €/mes',
+    p.eur?'  Alquiler frente al mínimo bruto: '+Math.round(p.rent/p.eur*100)+' %':'','',
+    'FUENTE: '+p.src+' (calidad '+p.grade+')','NOTA: '+p.note,'','El alquiler en euros es una estimación orientativa. Proyecto escolar, no es asesoramiento.'];
+    return L.filter(function(x,i){return x!==''||L[i-1]!=='';}).join('\n');
+  }
+  function showr(){document.getElementById('rout').textContent=report(DATA[+sel.value]);}
+  sel.addEventListener('change',showr);showr();
+  document.getElementById('rdl').addEventListener('click',function(){var p=DATA[+sel.value];save('informe-'+p.slug+'.txt',report(p),'text/plain');});
+  // ranking completo
+  var M={eur:['Salario mínimo (€/mes)',function(p){return p.eur;},0],hourly:['Salario por hora (€)',function(p){return p.hourly_eur;},2],hours:['Horas por semana',function(p){return p.hours;},0],coli:['Coste de vida (índice)',function(p){return p.coli;},1],rentidx:['Alquiler (índice)',function(p){return p.rentidx;},1],wedge:['Cuña fiscal (%)',function(p){return p.wedge;},1]};
+  var ms=document.getElementById('msel');ms.innerHTML=Object.keys(M).map(function(k){return '<option value="'+k+'">'+M[k][0]+'</option>';}).join('');
+  function rank(){
+    var m=M[ms.value],list=DATA.filter(function(p){var v=m[1](p);return v!==null&&v!==undefined;}).sort(function(a,b){return m[1](b)-m[1](a);});
+    var mx=m[1](list[0])||1;
+    document.getElementById('rkout').innerHTML=list.map(function(p,i){var v=m[1](p);return '<div class="row"><a href="'+esc(p.file)+'">'+(i+1)+'. '+esc(p.name)+'</a><span class="tr"><span style="width:'+Math.max(1,v/mx*100)+'%"></span></span><span class="num r">'+n(v,m[2])+'</span></div>';}).join('');
+  }
+  ms.addEventListener('change',rank);rank();
+}
+})();
+</script><script>(function(){try{var n=localStorage.getItem('atlas_nombre');if(!n)return;var b=document.querySelector('header.site .hbar');if(!b)return;var s=document.createElement('span');s.className='user';var t=document.createElement('span');t.textContent='Hola, '+n;var a=document.createElement('a');a.href='index.html';a.textContent='Salir';a.addEventListener('click',function(){try{localStorage.removeItem('atlas_nombre');}catch(e){}});s.appendChild(t);s.appendChild(a);b.appendChild(s);}catch(e){}})();</script></body></html>
